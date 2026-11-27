@@ -1,0 +1,58 @@
+{
+  "title": "Move the order-status flow to the new lookup",
+  "round": "25/11 17:00",
+  "context": [
+    {"id": "what", "heading": "What this work does", "body": ["The order-status flow now looks orders up with the new lookup instead of the old form.", "Customers see the same questions and the same answer card."]},
+    {"id": "undo", "heading": "Why undoing is quick", "body": ["The old form stays in place. Undoing the change sends customers back to it straight away."]}
+  ],
+  "decisions": [
+    {
+      "type": "promote",
+      "title": "Put the new order lookup live on the demo agent",
+      "recommend": "yes",
+      "yes": "Live today, 25/11. I check lookup errors on 27/11.",
+      "no": "Stays staged until 02/12. Customers keep the old form.",
+      "tests": {"passed": 7, "of": 8, "note": "7 of 8. One practice run failed its own scoring."},
+      "failures": [{"what": "Practice run \"no order number\" failed its wording check.", "why": "The check covers the greeting, which this change does not touch. It failed the same way before.", "safe": "The lookup step behaved correctly in that run."}],
+      "customer": "None visible. Same questions, faster answer.",
+      "before_after": {"before": "Customer types the order number into a form.", "after": "Customer types the order number in the chat."},
+      "example": {"label": "Test chat: order found, answer card shown", "url": "https://example.com/conversations/000000000000000000000001"},
+      "rollback": "Undo the change and put the undo live. The old form comes back at once.",
+      "context": ["what", "undo"],
+      "ref": "release 0a1b2c3d4e5f60718293a4b5"
+    },
+    {
+      "type": "delete",
+      "title": "Delete two unused drafts of the old form",
+      "recommend": "yes",
+      "yes": "Deleted today, 25/11, after decision 1 goes live.",
+      "no": "They stay. Someone could put one live later by mistake, from 26/11 on.",
+      "goes": "Two unreleased drafts of the old form. Neither is live.",
+      "restorable": "No. They can be rebuilt from their saved change files.",
+      "ifwrong": "An unfinished idea in them is lost. Customers are not affected.",
+      "context": ["what"],
+      "ref": "drafts 1111111aaaa, 2222222bbbb"
+    },
+    {
+      "type": "message",
+      "title": "Tell the support lead the lookup is live",
+      "recommend": "your call",
+      "yes": "Sent today, 25/11, right after decision 1.",
+      "no": "Nothing sent. The lead finds out at the 02/12 weekly review.",
+      "to": "The support lead",
+      "draft": "Hi, the order-status flow now uses the new lookup. Customers see the same questions. I'll share error counts on 27/11.",
+      "why_now": "Their team answers order questions and may see fewer of them from today.",
+      "context": []
+    },
+    {
+      "type": "choice",
+      "title": "When the order is not found, should the agent offer a hand-over?",
+      "recommend": "A",
+      "options": [
+        {"key": "A", "label": "Offer a hand-over", "outcome": "Same as today. Customers with a wrong number reach a person.", "example": "Customer types a wrong number twice, then gets the hand-over offer."},
+        {"key": "B", "label": "Ask again only", "outcome": "Fewer hand-overs, but some customers give up.", "example": "Customer types a wrong number twice and is asked a third time."}
+      ],
+      "context": ["what"]
+    }
+  ]
+}

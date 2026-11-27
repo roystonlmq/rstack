@@ -1,0 +1,46 @@
+{
+  "title": "Flow translation labels (demo)",
+  "total_items": 3,
+  "instruction": "The judge's draft is pre-selected. Tap only where you disagree, then tap Agree with the rest.",
+  "items": [
+    {
+      "id": "p1",
+      "title": "Greeting, section 2, messaging",
+      "tags": ["Pair 1 of 3", "messaging", "round trip"],
+      "area": "messaging",
+      "line": "Defect class: fallback treated as a value. Generated \"Route the Inquiry\" from \"Route the inquiry\".",
+      "panels": [
+        {"name": "Text the translator saw", "about": "wording", "format": "text", "body": "Route the inquiry. If the topic is general, search the help articles and answer with links. Otherwise ask one short question."},
+        {"name": "Messaging steps (this pair)", "about": "messaging", "format": "code", "body": "IF topic is general\n  RUN search\n  IF answered\n    SEND answer with links\n  OTHERWISE\n    ASK one short question"}
+      ],
+      "questions": [
+        {"id": "q1", "text": "Same behaviour as the original?", "options": ["Yes", "No"], "draft": "Yes", "confidence": "high", "why": "Only the title case changed."},
+        {"id": "q2", "text": "Is the defect class right?", "options": ["Yes", "No"], "draft": "Yes", "confidence": "low", "why": "The fallback branch is empty, but the step may be fine."}
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Shipping, section 1, wording",
+      "tags": ["Pair 2 of 3", "wording"],
+      "area": "wording",
+      "line": "Defect class: wording drift. Generated \"your delivery\" from \"your delivery options\".",
+      "panels": [
+        {"name": "Text the translator saw", "about": "wording", "format": "text", "body": "Tell the customer their delivery options for this order, then offer to upgrade."}
+      ],
+      "questions": [
+        {"id": "q1", "text": "Same behaviour as the original?", "options": ["Yes", "No"], "draft": "No", "confidence": "medium", "why": "\"Your delivery\" may read as a delivery already booked."},
+        {"id": "q2", "text": "Would a customer notice?", "options": ["Yes", "No"], "draft": "Yes", "confidence": "high", "why": "The reply says a different thing."}
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Refund status, section 3, title only",
+      "tags": ["Pair 3 of 3", "title"],
+      "area": "title",
+      "line": "No defect found.",
+      "questions": [
+        {"id": "q1", "text": "Same behaviour as the original?", "options": ["Yes", "No"], "draft": "Yes", "confidence": "high", "why": "Identical."}
+      ]
+    }
+  ]
+}

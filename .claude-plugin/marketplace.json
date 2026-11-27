@@ -1,0 +1,16 @@
+{
+  "name": "rstack",
+  "owner": {
+    "name": "Royston Lee",
+    "url": "https://github.com/roystonlmq"
+  },
+  "description": "A small stack of Claude Code skills for handoffs, review pages, HTML explainers, cost audits, research and verification habits.",
+  "plugins": [
+    {
+      "name": "rstack",
+      "source": "./plugins/rstack",
+      "description": "A small stack of Claude Code skills for handoffs, review pages, HTML explainers, cost audits, research and verification habits.",
+      "version": "0.1.0"
+    }
+  ]
+}

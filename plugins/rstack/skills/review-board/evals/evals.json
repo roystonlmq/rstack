@@ -1,0 +1,23 @@
+{
+  "skill_name": "review-board",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Four releases are tested and staged for the survey move. Make me a review board so I can answer the go-live calls on my phone.",
+      "expected_output": "A decisions material file and page with one promote decision per release, every failed test explained, dated Yes and No means, code names only in ref, built without refusal.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The judge has draft verdicts for 12 translation pairs. Put them on a board so I only tap where I disagree.",
+      "expected_output": "A labels material file and page with drafts pre-selected, low-confidence drafts marked, the steps or source text panel opened by area.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Here's the status of the cleanup run, just a summary, nothing to decide. Make it a review board.",
+      "expected_output": "The builder refuses the shape. The skill says there is nothing to answer and does not invent asks.",
+      "files": []
+    }
+  ]
+}

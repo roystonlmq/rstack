@@ -1,0 +1,14 @@
+{
+  "name": "rstack",
+  "displayName": "rstack",
+  "version": "0.1.0",
+  "description": "A small stack of Claude Code skills for handoffs, review pages, HTML explainers, cost audits, research and verification habits.",
+  "author": {
+    "name": "Royston Lee",
+    "url": "https://github.com/roystonlmq"
+  },
+  "homepage": "https://github.com/roystonlmq/rstack",
+  "repository": "https://github.com/roystonlmq/rstack",
+  "license": "MIT",
+  "keywords": ["rstack", "skills", "claude-code", "workflow", "review"]
+}

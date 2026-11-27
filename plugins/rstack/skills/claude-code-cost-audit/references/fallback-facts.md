@@ -1,0 +1,13 @@
+# Fallback facts
+
+**Use only if the live doc fetch in Step 0 fails.** Everything here was observed on 2026-09-11 and may already be wrong. If you use any of it, say so explicitly in the report's "what's unverified" section.
+
+- Cache read is 0.05x base input on Opus 5.5 and Sonnet 5.5 (0.025x on Fable 5.1), 0.1x elsewhere. Sonnet 5.5 reads are $0.10/MTok, Opus 5.5 $0.20/MTok. Observed 2026-11-01.
+- Cache write (5-minute TTL): ~1.25x the model's base input rate. Cache read: ~0.1x the model's base input rate. A 1-hour TTL write may bill at a different multiplier, this was not confirmed either way as of last check.
+- Default cache TTL: on a Claude subscription within plan usage, the main conversation defaults to 1 hour; subagents, forks, workflows, and compaction default to 5 minutes regardless of billing method. On API-key or cloud-provider billing, everything defaults to 5 minutes unless set otherwise.
+- Settings to change the above: `promptCacheTtl` (main conversation) and `subagentPromptCacheTtl` (everything else), each accepting `"5m"` or `"1h"`. Equivalent env vars: `CLAUDE_CODE_PROMPT_CACHE_TTL`, `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL`.
+- Disable caching for debugging: `DISABLE_PROMPT_CACHING` (all models) or a per-model variant like `DISABLE_PROMPT_CACHING_HAIKU`.
+- MCP scoping: `claude --mcp-config <file> --strict-mcp-config` loads only the servers in that file, ignoring the project's default config. `/mcp` toggles individual already-configured servers on/off per project.
+- Statusline: the JSON piped to a statusline script includes a `prompt_cache` object (after the main conversation's first response) with fields including `warm`, `ttl`, `hit_ratio`, `cache_write_tokens`, `misses`, and `last_miss_cause.causes`. Also a `current_usage` object under `context_window` with raw `cache_creation_input_tokens` / `cache_read_input_tokens` for the most recent call.
+- Cache invalidation triggers observed: model switch, effort-level change, fast-mode toggle, MCP server connect/disconnect when tools aren't deferred, plugin enable/disable when it provides an MCP server, denying an entire tool by bare name, `/compact` (once, cheaply if the prefix is still warm), image/PDF eviction once request limits are hit, a Claude Code version upgrade, and a custom gateway stripping `cache_control` markers.
+- Transcript location: `~/.claude/projects/<dir>/*.jsonl`, one directory per project path opened in Claude Code. Assistant-turn lines carry `message.usage` with `input_tokens`, `output_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens`, and `message.model`. The same usage has been observed logged multiple times per turn under the same `message.id`, dedup on that id.

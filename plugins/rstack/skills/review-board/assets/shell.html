@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__REVIEW_TITLE__</title>
+<style>
+:root{
+  --paper:#ffffff; --sheet:#faf9f6; --ink:#191715; --mute:#6b665f; --rule:#191715; --faint:#e4e1da;
+  --rec:#1d5c45; --risk:#9a2b1c; --pick:#191715; --pickink:#ffffff; --unsure:#8a5a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+}
+:root[data-theme="dark"]{
+  --paper:#161514; --sheet:#1e1d1b; --ink:#ece8e1; --mute:#a39d94; --rule:#ece8e1; --faint:#34312d;
+  --rec:#7fc8a8; --risk:#f08f7c; --pick:#ece8e1; --pickink:#161514; --unsure:#e0b060;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+code,pre{font:12.5px/1.5 ui-monospace,Menlo,monospace}
+.app{max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:2;background:var(--paper);padding:12px 16px 0;border-bottom:1px solid var(--faint)}
+.bar .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bar .t{font-size:15px;font-weight:600;line-height:1.3}
+.bar .p{font-size:13px;color:var(--mute);text-align:right}
+.theme{font:12px var(--serif);background:var(--paper);color:var(--mute);border:1px solid var(--faint);padding:1px 8px;cursor:pointer;margin-left:6px}
+.segs{display:flex;gap:3px;padding:8px 0 10px}
+.segs i{flex:1;height:4px;background:var(--faint)}
+.segs i.on{background:var(--ink)} .segs i.cur{background:var(--rec)}
+.hint{font-size:13px;color:var(--mute);padding:0 0 8px}
+.hint .conn.off{color:var(--risk)}
+.main{flex:1;padding:16px 16px 24px}
+.foot{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--rule);padding:10px 16px 14px}
+.type{display:inline-block;font-size:12px;font-variant-caps:all-small-caps;letter-spacing:.12em;border:1px solid var(--rule);padding:0 7px;line-height:1.7;margin:0 4px 4px 0}
+.type.delete,.type.spend,.type.message{border-color:var(--risk);color:var(--risk)}
+.dtitle{font-size:22px;font-weight:600;line-height:1.3;margin:6px 0 10px}
+.recline{font-size:15px;margin:0 0 10px}
+.recline b{color:var(--rec)}
+.sub{font-size:15px;color:var(--mute);margin:0 0 10px}
+.yn{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;border-top:1px solid var(--faint);border-bottom:1px solid var(--faint);padding:8px 0;margin:0 0 12px}
+.yn dt,.lab,.k{font-variant-caps:all-small-caps;letter-spacing:.08em;font-weight:600}
+.yn dt{white-space:nowrap}
+.yn dd{margin:0}
+.ev{font-size:15px}
+.lab{display:block;color:var(--mute);margin-top:12px}
+.ev p{margin:2px 0}
+.k{color:var(--mute);font-weight:400}
+.big{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.big small{font-size:15px;color:var(--mute)}
+.fail{border-left:2px solid var(--risk);padding:2px 0 2px 10px;margin:8px 0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.ba div{border:1px solid var(--faint);padding:6px 8px;font-size:14px}
+.ba div.after{border-color:var(--rec)}
+.draft{white-space:pre-wrap;border-left:2px solid var(--faint);padding-left:10px;margin:4px 0}
+.opt{border:1px solid var(--faint);padding:8px 10px;margin:8px 0}
+.opt b{display:block}
+.opt img{display:block;width:100%;height:auto;margin-top:8px;border:1px solid var(--faint)}
+.panel{border:1px solid var(--faint);margin:10px 0;font-size:14.5px}
+.panel summary{padding:8px 10px;font-weight:600;cursor:pointer}
+.panel .in{padding:0 10px 10px}
+.panel .in p{margin:2px 0 8px}
+.panel pre{white-space:pre-wrap;word-break:break-word;margin:0;background:var(--sheet);padding:8px}
+.ref{font-size:13px;color:var(--mute);margin-top:12px}
+.ref summary{cursor:pointer}
+.ref code{word-break:break-all}
+.vq{border-top:1px solid var(--faint);padding:10px 0}
+.vq .q{font-size:15px;font-weight:600;line-height:1.35}
+.vq .j{font-size:13.5px;color:var(--mute);margin:2px 0 6px}
+.vq.unsure{border-left:2px solid var(--unsure);padding-left:8px}
+.vq.unsure .q::after{content:" · judge unsure";font-weight:400;font-style:italic;color:var(--unsure);font-size:13px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:var(--serif)}
+.btns button,.nav button{font-size:15px;font-variant-caps:all-small-caps;letter-spacing:.08em;background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:6px 4px;cursor:pointer;flex:1;min-height:44px;min-width:64px}
+.btns button[aria-pressed="true"]{background:var(--pick);color:var(--pickink)}
+.btns button.isrec{border-width:2px;border-color:var(--rec)}
+.btns button.isrec[aria-pressed="true"]{background:var(--rec);border-color:var(--rec);color:var(--paper)}
+.btns button.changed[aria-pressed="true"]{background:var(--risk);border-color:var(--risk);color:var(--paper)}
+.btns button .dr{display:block;font-size:11px;opacity:.75;line-height:1}
+.note{width:100%;margin-top:8px;font:15px/1.4 var(--serif);border:1px solid var(--faint);background:var(--paper);color:var(--ink);padding:8px 10px;min-height:44px;resize:vertical}
+.note::placeholder{color:var(--mute);font-style:italic}
+.nav{display:flex;gap:6px;margin-top:8px}
+.nav button{flex:0 0 auto;padding:4px 14px}
+.nav .grow{flex:1}
+.nav button.primary{flex:1;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.nav button:disabled{opacity:.4;cursor:default}
+.receipt{font-size:15px;margin:10px 0}
+.receipt li{margin:4px 0}
+.line{white-space:pre-wrap;word-break:break-word;background:var(--sheet);border:1px solid var(--faint);padding:10px;font-size:13px}
+.claude{font-size:14px;color:var(--mute);margin-top:8px}
+.claude:not([data-state="available"]){color:var(--risk)}
+.status{font-size:14px;color:var(--mute);font-style:italic;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="row"><span class="t" id="title"></span><span class="p"><span id="progress"></span><button class="theme" id="theme" type="button">Dark</button></span></div>
+    <div class="segs" id="segs"></div>
+    <div class="hint" id="hint"></div>
+  </header>
+  <main class="main" id="main"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+<script>
+window.REVIEW = __REVIEW_DATA__;
+const R = window.REVIEW;
+const TYPE_NAME = {promote:'Go live', delete:'Delete', merge:'Code change', message:'Message', spend:'Spend', choice:'Choice', decide:'Decide'};
+const safeImg = u => /^[A-Za-z0-9_\-]+(\/[A-Za-z0-9_\-]+)*\.(png|jpe?g|webp)$/i.test(String(u ?? '')) ? String(u) : '';
+const safeUrl = u => /^https:\/\//i.test(String(u ?? '')) ? String(u) : '';
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $ = id => document.getElementById(id);
+
+const store = {
+  db: null, comments: null, claudeState: 'missing', labeler: 'unknown', canWrite: true,
+  async connect(){
+    const c = window.claude;
+    try {
+      this.db = c && c.use ? await c.use('db') : null;
+      const user = this.db ? await c.use('user').catch(() => null) : null;
+      if (user) { this.labeler = await user.id(); if (await user.can('data.write') === false) this.canWrite = false; }
+    } catch (e) { this.db = null; }
+    try { this.comments = c && c.use ? await c.use('comments') : null; } catch (e) { this.comments = null; }
+    await this.checkClaude();
+  },
+  async checkClaude(){
+    if (!this.comments) { this.claudeState = 'missing'; return; }
+    try { this.claudeState = await this.comments.canSendToClaude(); } catch (e) { this.claudeState = 'off'; }
+  },
+  canSendToClaude(){ return this.claudeState === 'available'; },
+  connected(){ return !!this.db && this.canWrite; },
+  async save(collection, id, data){
+    if (!this.connected()) return false;
+    try { await this.db.doc(`${collection}/${id}`).set(Object.assign({}, data, {time: stamp(), labeler: this.labeler})); return true; }
+    catch (e) { setStatus('Save failed: ' + e.message + '. Use Copy all at the end.'); return false; }
+  },
+};
+const cacheKey = 'review-board:v2:' + R.kind + ':' + R.title;
+const cache = {
+  load(){ try { return JSON.parse(localStorage.getItem(cacheKey) || 'null'); } catch (e) { return null; } },
+  keep(v){ try { localStorage.setItem(cacheKey, JSON.stringify(v)); } catch (e) {} },
+};
+function setStatus(t){ const el = document.querySelector('.status'); if (el) el.textContent = t; }
+const stamp = () => new Date().toISOString();
+
+const decisions = {
+  items: () => R.decisions,
+  init(){ return {answers:{}}; },
+  key: d => String(d.n),
+  done: (s, d) => !!(s.answers[d.n] && s.answers[d.n].answer),
+  progress(s){ const n = R.decisions.filter(d => decisions.done(s, d)).length; return `${n} of ${R.decisions.length} answered`; },
+  hint(){ return 'Each decision needs your answer. Change needs a note.'; },
+  choices: d => d.type === 'choice' ? d.options.map(o => String(o.key)) : ['Yes','No'],
+  isRec: (d, c) => String(d.recommend).toLowerCase() === c.toLowerCase(),
+  body(d){
+    let h = `<span class="type ${esc(d.type)}">${esc(TYPE_NAME[d.type])}</span><div class="dtitle">${esc(d.title)}</div>`;
+    h += `<p class="recline">Recommend: <b>${esc(d.recommend)}</b></p>`;
+    if (d.type !== 'choice') h += `<dl class="yn"><dt>Yes means</dt><dd>${esc(d.yes)}</dd><dt>No means</dt><dd>${esc(d.no)}</dd></dl>`;
+    const L = (k, v) => `<span class="lab">${k}</span><p>${v}</p>`;
+    h += '<div class="ev">';
+    if (d.tests) h += `<span class="lab">Tests</span><div class="big">${esc(d.tests.passed)} of ${esc(d.tests.of)} <small>passed</small></div>${d.tests.note ? `<p>${esc(d.tests.note)}</p>` : ''}`;
+    (d.failures || []).forEach(f => h += `<div class="fail"><b>${esc(f.what)}</b><br><span class="k">Why</span> ${esc(f.why)}<br><span class="k">Safe because</span> ${esc(f.safe)}</div>`);
+    if (d.behaviour) h += L('Behaviour change', esc(d.behaviour));
+    if (d.still_open) h += L('Still open', esc(d.still_open));
+    if (d.customer) h += L('Customer change', esc(d.customer));
+    if (d.before_after) h += `<div class="ba"><div><span class="k">Before</span><br>${esc(d.before_after.before)}</div><div class="after"><span class="k">After</span><br>${esc(d.before_after.after)}</div></div>`;
+    if (d.example) h += L('Sample chat', safeUrl(d.example.url) ? `<a href="${esc(safeUrl(d.example.url))}" target="_blank" rel="noopener">${esc(d.example.label)}</a>` : esc(d.example.label));
+    if (d.rollback) h += L('Rollback', esc(d.rollback));
+    if (d.goes) h += L('What goes', esc(d.goes)) + L('Restorable', esc(d.restorable)) + L('If wrong', esc(d.ifwrong));
+    if (d.to) h += L('To', esc(d.to)) + `<span class="lab">Draft</span><div class="draft">${esc(d.draft)}</div>` + L('Why now', esc(d.why_now));
+    if (d.cost) h += L('Cost', esc(d.cost)) + L('Delivers', esc(d.delivers)) + L('When', esc(d.when));
+    if (d.type === 'choice') d.options.forEach(o => h += `<div class="opt"><b>${esc(o.key)}. ${esc(o.label)}</b>${esc(o.outcome)}<br><span class="k">Example</span> ${esc(o.example)}${(o.images || []).map(i => safeImg(i.src) ? `<img src="${esc(safeImg(i.src))}" alt="${esc(i.alt)}" loading="lazy">` : '').join('')}</div>`);
+    h += '</div>';
+    const ctx = Object.fromEntries((R.context || []).map(c => [c.id, c]));
+    if (d.context.length) h += `<details class="panel" open><summary>Background</summary><div class="in">` +
+      d.context.map(id => `<b>${esc(ctx[id].heading)}</b>` + ctx[id].body.map(p => `<p>${esc(p)}</p>`).join('')).join('') + '</div></details>';
+    if (d.ref) h += `<details class="ref"><summary>Details</summary>Ref: <code>${esc(d.ref)}</code></details>`;
+    return h;
+  },
+  foot(s, d){
+    const a = s.answers[d.n] || {};
+    const btns = [...decisions.choices(d), 'Change'].map(c =>
+      `<button type="button" data-answer="${esc(c)}" class="${decisions.isRec(d,c)?'isrec':''}" aria-pressed="${a.answer===c}">${esc(c)}</button>`).join('');
+    const ph = a.answer === 'Change' ? 'What should change? (needed)' : 'Note (optional)';
+    return `<div class="btns">${btns}</div><textarea class="note" id="note" placeholder="${ph}">${esc(a.note)}</textarea>`;
+  },
+  async answer(s, d, value){
+    const cur = s.answers[d.n] || {};
+    s.answers[d.n] = {answer: cur.answer === value ? '' : value, note: cur.note || ''};
+    await decisions.persist(s, d);
+  },
+  async note(s, d, text){ s.answers[d.n] = Object.assign({answer:''}, s.answers[d.n], {note: text}); },
+  persist: (s, d) => store.save('answers', String(d.n), {n: d.n, type: d.type, title: d.title, answer: (s.answers[d.n].answer || '').toLowerCase(), note: s.answers[d.n].note || ''}),
+  comments: s => R.decisions.filter(d => s.answers[d.n] && (s.answers[d.n].note || '').trim()).map(d => `${d.n} (${(s.answers[d.n].answer || 'no answer').toLowerCase()}): ${s.answers[d.n].note.trim()}`),
+  blockNext(s, d){ const a = s.answers[d.n]; return a && a.answer === 'Change' && !(a.note || '').trim(); },
+  line(s){
+    const done = [], open = [];
+    R.decisions.forEach(d => { const a = s.answers[d.n]; if (!a || !a.answer) { open.push(d.n); return; }
+      done.push(`${d.n} ${a.answer.toLowerCase()}${a.note ? ': ' + a.note.trim() : ''}`); });
+    let t = `Answers to the ${R.title} review${R.round ? ' (' + R.round + ')' : ''}: ${done.length ? done.join('. ') + '.' : 'none yet.'}`;
+    if (open.length) t += ` No answer yet: ${open.join(', ')}.`;
+    return t;
+  },
+  receipt: s => R.decisions.map(d => { const a = s.answers[d.n]; return `<li><b>${esc(d.n)}</b> ${esc(d.title)}: ${a && a.answer ? esc(a.answer.toLowerCase()) + (a.note ? ' - ' + esc(a.note) : '') : 'no answer'}</li>`; }).join(''),
+};
+
+const labels = {
+  items: () => R.items,
+  init(){ const v = {}, n = {}; R.items.forEach(i => { v[i.id] = {}; n[i.id] = {}; i.questions.forEach(q => { v[i.id][q.id] = q.draft; n[i.id][q.id] = ''; }); }); return {verdicts: v, notes: n, done: {}, taps: 0}; },
+  options: q => q.options.includes('Other') ? q.options : [...q.options, 'Other'],
+  key: i => i.id,
+  done: (s, i) => !!s.done[i.id],
+  progress(s){ const n = Object.keys(s.done).length, of = R.total_items || R.items.length;
+    return `${n} of ${of} done · ${R.manifest.verdicts} verdicts · about ${R.manifest.taps} taps · ${s.taps} so far`; },
+  hint(){ return R.instruction || "The judge's draft is pre-selected. Tap only where you disagree, then Agree with the rest."; },
+  body(item){
+    const panels = R.manifest.items[item.id];
+    let h = (item.tags || []).map(t => `<span class="type">${esc(t)}</span>`).join('');
+    h += `<div class="dtitle">${esc(item.title)}</div>${item.line ? `<p class="sub">${esc(item.line)}</p>` : ''}`;
+    (item.panels || []).forEach((p, n) => {
+      const open = panels[n] && panels[n].open;
+      const inner = p.format === 'code' ? `<pre>${esc(p.body)}</pre>` : String(p.body).split('\n\n').map(x => `<p>${esc(x)}</p>`).join('');
+      h += `<details class="panel" ${open ? 'open' : ''}><summary>${esc(p.name)}</summary><div class="in">${inner}</div></details>`;
+    });
+    h += item.questions.map(q => {
+      const v = labels.state.verdicts[item.id][q.id], note = labels.state.notes[item.id][q.id];
+      return `<div class="vq ${q.confidence==='low'?'unsure':''}"><div class="q">${esc(q.text)}</div><div class="j">Judge: ${esc(q.why)}</div><div class="btns">` +
+        labels.options(q).map(o => `<button type="button" data-verdict="${esc(q.id)}" data-value="${esc(o)}" aria-pressed="${v===o}" class="${v===o && o!==q.draft?'changed':''}">${esc(o)}${o===q.draft?'<span class="dr">draft</span>':''}</button>`).join('') +
+        `</div><textarea class="note qnote" data-q="${esc(q.id)}" placeholder="${v==='Other' ? 'What is it instead? (needed for Other)' : 'Note (optional)'}">${esc(note)}</textarea></div>`;
+    }).join('');
+    if (item.ref) h += `<details class="ref"><summary>Details</summary>Ref: <code>${esc(item.ref)}</code></details>`;
+    return h;
+  },
+  foot: () => '',
+  record: (item, q, v, agreed) => store.save('labels', `${item.id}__${q.id}`, {pair_id: item.id, line: q.id, verdict: v, draft: q.draft, agreed, note: labels.state.notes[item.id][q.id] || '', how: agreed ? 'confirmed draft' : 'tapped'}),
+  async note(s, item, text, qid){ s.notes[item.id][qid] = text; },
+  blockAgree: (s, item) => item.questions.find(q => s.verdicts[item.id][q.id] === 'Other' && !(s.notes[item.id][q.id] || '').trim()),
+  comments: s => R.items.flatMap(i => i.questions.filter(q => (s.notes[i.id][q.id] || '').trim()).map(q => `${i.id} ${q.id} (${s.verdicts[i.id][q.id]}): ${s.notes[i.id][q.id].trim()}`)),
+  async verdict(s, item, qid, value){
+    const q = item.questions.find(x => x.id === qid);
+    if (s.verdicts[item.id][qid] === value) return;
+    s.verdicts[item.id][qid] = value; s.taps++;
+    await labels.record(item, q, value, value === q.draft);
+  },
+  async agree(s, item){
+    s.done[item.id] = true; s.taps++;
+    await Promise.all(item.questions.map(q => labels.record(item, q, s.verdicts[item.id][q.id], s.verdicts[item.id][q.id] === q.draft)));
+  },
+  changed: s => R.items.flatMap(i => i.questions.filter(q => s.verdicts[i.id][q.id] !== q.draft).map(q => ({i, q, v: s.verdicts[i.id][q.id], note: s.notes[i.id][q.id]}))),
+  line(s){
+    const ch = labels.changed(s);
+    return `Labels for ${R.title}: ${Object.keys(s.done).length} of ${R.items.length} items done, ${ch.length} drafts changed${ch.length ? ': ' + ch.map(c => `${c.i.id} ${c.q.id} ${c.q.draft} to ${c.v}`).join(', ') : ''}.`;
+  },
+  receipt: s => { const ch = labels.changed(s); return ch.length ? ch.map(c => `<li><b>${esc(c.i.title)}</b>: ${esc(c.q.text)} ${esc(c.q.draft)} → ${esc(c.v)}${c.note ? ' - ' + esc(c.note) : ''}</li>`).join('') : '<li>No drafts changed.</li>'; },
+};
+
+const KIND = R.kind === 'labels' ? labels : decisions;
+function copyAllText(){
+  const c = KIND.comments(S);
+  return KIND.line(S) + (c.length ? '\nComments:\n' + c.map(x => '- ' + x).join('\n') : '\nComments: none');
+}
+const CLAUDE_STATE_WHY = {
+  missing: 'this page cannot post comments here, for example when it is opened outside Claude',
+  writers_only: 'only editors of this page can send to Claude',
+  no_session: 'no Claude session is watching this page right now',
+  off: 'sending to Claude is turned off in this view',
+};
+const SEND_ERROR_WHY = {
+  claude_unavailable: 'Claude could not take it, and nothing was posted',
+  no_session: 'no Claude session is watching this page right now',
+  rate_limited: 'too many sends in a short time',
+  consent_required: 'you did not allow this page to comment as you',
+  forbidden: 'you cannot comment through this page',
+  invalid: 'the comment text was refused',
+};
+const claudeStateWhy = state => CLAUDE_STATE_WHY[state] || CLAUDE_STATE_WHY.off;
+const sendErrorWhy = e => SEND_ERROR_WHY[e && e.code] || `the comment did not go through${e && e.code ? ' (' + e.code + ')' : ''}`;
+const COMMENT_BYTES = 3800;
+const utf8Bytes = t => new TextEncoder().encode(t).length;
+function chunkForComments(text){
+  const parts = [];
+  let cur = '';
+  const push = piece => {
+    const next = cur ? cur + '\n' + piece : piece;
+    if (utf8Bytes(next) <= COMMENT_BYTES) { cur = next; return; }
+    if (cur) parts.push(cur);
+    cur = '';
+    let rest = piece;
+    while (utf8Bytes(rest) > COMMENT_BYTES) {
+      let cut = Math.min(rest.length, COMMENT_BYTES);
+      while (utf8Bytes(rest.slice(0, cut)) > COMMENT_BYTES) cut = Math.floor(cut * 0.9);
+      parts.push(rest.slice(0, cut)); rest = rest.slice(cut);
+    }
+    cur = rest;
+  };
+  text.split('\n').forEach(push);
+  if (cur) parts.push(cur);
+  return parts;
+}
+async function saveRound(){
+  if (!store.connected()) return {ok: false, why: 'this page is not connected to the shared store'};
+  if (R.kind === 'decisions') {
+    const saved = await Promise.all(R.decisions.filter(d => decisions.done(S, d)).map(d => decisions.persist(S, d)));
+    if (saved.includes(false)) return {ok: false, why: 'an answer did not save'};
+  }
+  const ok = await store.save('rounds', 'sent', {kind: R.kind, title: R.title, line: KIND.line(S), comments: KIND.comments(S), full: copyAllText()});
+  return ok ? {ok: true} : {ok: false, why: 'the round record did not save'};
+}
+async function sendToClaude(anchor){
+  if (!store.canSendToClaude() || !anchor) return {ok: false, why: claudeStateWhy(store.claudeState)};
+  const parts = chunkForComments(copyAllText());
+  let threadId;
+  try { threadId = (await store.comments.sendToClaude({anchor, text: parts[0]})).threadId; }
+  catch (e) { return {ok: false, why: sendErrorWhy(e)}; }
+  for (let i = 1; i < parts.length; i++) {
+    try { await store.comments.reply(threadId, parts[i]); }
+    catch (e) { return {ok: false, partial: true, why: `only part of it was posted, because ${sendErrorWhy(e)}`}; }
+  }
+  return {ok: true};
+}
+async function sendRound(){
+  let anchor = null;
+  if (store.canSendToClaude()) { try { anchor = await store.comments.anchorFor($('sendarea')); } catch (e) { anchor = null; } }
+  const saved = await saveRound();
+  const claude = await sendToClaude(anchor);
+  return {saved, claude};
+}
+function sendReport(r){
+  const storeLine = r.saved.ok ? 'Answers saved to the shared store.' : `Answers not saved to the shared store: ${r.saved.why}.`;
+  if (r.claude.ok) return `Sent to Claude. Its reply will appear in the comment thread. ${storeLine}`;
+  return `Claude did not get it: ${r.claude.why}. Tap Copy all and paste it into your Claude chat. ${storeLine}`;
+}
+function claudeLine(){
+  return store.canSendToClaude() ? 'Send saves your answers and sends them, with every note, to Claude as a comment.'
+    : `Send saves your answers, but Claude will not get them: ${claudeStateWhy(store.claudeState)}. Use Copy all and paste it into your Claude chat.`;
+}
+async function refreshClaude(){
+  await store.checkClaude();
+  const el = $('claude'), btn = document.querySelector('[data-act="send"]');
+  if (el) { el.textContent = claudeLine(); el.dataset.state = store.claudeState; }
+  if (btn) btn.textContent = store.canSendToClaude() ? 'Send to Claude' : 'Save answers';
+}
+const S = Object.assign(KIND.init(), cache.load() || {});
+labels.state = S;
+let step = 0;
+
+function render(){
+  const items = KIND.items();
+  $('title').textContent = R.title;
+  $('progress').textContent = KIND.progress(S);
+  $('segs').innerHTML = items.map((it, i) => `<i class="${i===step?'cur':(KIND.done(S,it)?'on':'')}"></i>`).join('');
+  $('hint').innerHTML = `${esc(KIND.hint())} <span class="conn ${store.connected()?'':'off'}">${store.connected() ? 'Connected: each tap saves to the shared store.' : 'Not connected: answers stay on this page, so use Copy all at the end.'}</span>`;
+  if (step >= items.length){
+    $('main').innerHTML = `<div class="dtitle">Round complete</div><ul class="receipt">${KIND.receipt(S)}</ul><span class="lab">Answers and comments</span><div class="line" id="line">${esc(copyAllText())}</div>`;
+    $('foot').innerHTML = `<div id="sendarea"><div class="nav"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="send">${store.canSendToClaude() ? 'Send to Claude' : 'Save answers'}</button><button type="button" data-act="copy">Copy all</button></div><div class="claude" id="claude" data-state="${esc(store.claudeState)}">${esc(claudeLine())}</div><div class="status"></div></div>`;
+    refreshClaude();
+  } else {
+    const it = items[step];
+    $('main').innerHTML = KIND.body(it);
+    const primary = R.kind === 'labels' ? `<button type="button" class="primary" data-act="agree">Agree with the rest</button>` : `<span class="grow"></span><button type="button" data-act="skip">Skip</button>`;
+    $('foot').innerHTML = KIND.foot(S, it) + `<div class="nav"><button type="button" data-act="prev" ${step===0?'disabled':''}>Previous</button>${primary}<button type="button" data-act="next">Next</button></div><div class="status"></div>`;
+  }
+  cache.keep(S);
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const items = KIND.items(), it = items[step];
+  if (b.dataset.answer){ await KIND.answer(S, it, b.dataset.answer); render(); return; }
+  if (b.dataset.verdict){ const y = $('main').scrollTop || window.scrollY; await KIND.verdict(S, it, b.dataset.verdict, b.dataset.value); render(); window.scrollTo(0, y); return; }
+  const act = b.dataset.act;
+  if (act === 'next'){
+    if (KIND.blockNext && KIND.blockNext(S, it)){ $('note').focus(); setStatus('Change needs a note.'); return; }
+    if (R.kind === 'decisions' && S.answers[it.n] && S.answers[it.n].answer) await decisions.persist(S, it);
+    step++; render(); window.scrollTo(0, 0);
+  }
+  if (act === 'skip'){ step++; render(); window.scrollTo(0, 0); }
+  if (act === 'prev'){ step = Math.max(0, step - 1); render(); window.scrollTo(0, 0); }
+  if (act === 'agree'){
+    const gap = KIND.blockAgree(S, it);
+    if (gap){ document.querySelector(`.qnote[data-q="${gap.id}"]`).focus(); setStatus('Other needs a note.'); return; }
+    await KIND.agree(S, it); step++; render(); window.scrollTo(0, 0); }
+  if (act === 'send'){
+    b.disabled = true;
+    const r = await sendRound();
+    b.disabled = false;
+    setStatus(sendReport(r));
+    document.querySelector('.status').dataset.sent = r.claude.ok ? 'ok' : 'failed';
+  }
+  if (act === 'copy'){
+    try { await navigator.clipboard.writeText(copyAllText()); setStatus('Copied answers and comments. Paste them into your Claude chat.'); }
+    catch (err) { setStatus('Copy blocked. Select the text above and copy it.'); }
+  }
+  if (b.id === 'theme'){
+    const r = document.documentElement, dark = r.dataset.theme !== 'dark';
+    r.dataset.theme = dark ? 'dark' : 'light'; b.textContent = dark ? 'Light' : 'Dark';
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'note' && !e.target.classList.contains('qnote')) return;
+  KIND.note(S, KIND.items()[step], e.target.value, e.target.dataset.q);
+  cache.keep(S);
+});
+render();
+store.connect().then(render);
+</script>
+</body>
+</html>
